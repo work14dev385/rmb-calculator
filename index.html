@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人民幣代購計算機</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f2;color:#183a36;font:16px/1.55 system-ui,sans-serif}main{margin:4vh auto;width:min(94%,510px);padding:24px;background:white;border-radius:22px;box-shadow:0 10px 45px #193b3512}h1{font-size:24px;margin:0}header,p,section{display:flex;justify-content:space-between;align-items:center;gap:10px}button,input{font:inherit;color:inherit;border-radius:10px}button{cursor:pointer;background:#e3f4ee;border:none;padding:9px 13px;color:#00694e}small,footer,summary{font-size:13px;color:#55716c}small{display:block;margin:10px 0 18px}input[type=number]{width:100%;padding:10px;border:1px solid #aec9bf;margin:6px 0 12px;font-weight:600}#amount{font-size:26px}section div{background:#f2f6f5;flex:1;padding:12px;border-radius:12px;font-size:14px}strong{display:block;font-size:23px}article{background:#075548;color:white;padding:18px;border-radius:15px;margin:16px 0}article strong{font-size:33px;color:#cdffdc;overflow-wrap:anywhere}p{margin:9px 0;font-size:15px}b{font-variant-numeric:tabular-nums}hr{border:0;border-top:1px dashed #bfd0ca}label{font-size:14px}input{accent-color:teal}details,footer{margin-top:14px}summary{cursor:pointer}a{color:inherit}
+article{display:grid;grid-template-columns:1fr 1fr;padding:15px;gap:12px;font-size:14px}article strong{font-size:clamp(19px,5vw,25px)}article div+div{border-left:1px solid #ffffff50;padding-left:12px}article span{display:block}article aside{grid-column:1/-1;border-top:1px solid #ffffff50;padding-top:10px}#gap{color:#ffdf97;font-size:17px}#note{font-size:13px}b{overflow-wrap:anywhere} @media(max-width:420px){main{padding:14px}h1{font-size:20px}}
+body{background:#f5f8fc;color:#273d51}article{background:#edf6ff;color:#244361;border:1px solid #d6e7fa}article strong{color:#164e87}article aside,article div+div{border-color:#ccdfef}#gap{color:#036454}section div,button{background:#eaf9f3}section label{flex:1;min-width:0}input[type=number]{background:#fcfdff;border-color:#ccdbe6;color:#193951}input:focus{outline:2px solid #58a5a0}#manual{font-weight:400}section,article{font-variant-numeric:tabular-nums}article div{min-width:0;overflow-wrap:anywhere}
+#copyQuote{width:100%;font-weight:700;background:#c9f1e4}#copyQuote:disabled{opacity:.55;cursor:default}#feedback{display:block;text-align:center;font-size:14px;margin-top:5px}textarea{width:100%;font:inherit}#product{display:block;width:100%;margin:6px 0 12px;padding:10px;border:1px solid #ccdbe6;background:#fcfdff;color:#193951}</style>
+<main><header><h1>人民幣代購計算機</h1><button id="refresh">更新匯率</button></header>
+<small id="status" role="status"></small>
+<label>商品名稱（選填）<input type="text" id="product" placeholder="填寫後會一起複製到報價"></label>
+<label>商品金額 · CNY<input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="請輸入人民幣價格"></label>
+<label>手動匯率（留空恢復自動）<input type="number" step="any" min="0" id="manual" placeholder="1 人民幣可換多少台幣" inputmode="decimal"></label><section><label>台幣匯率加價<input type="number" id="markup" min="0" step="any" value="0.4" inputmode="decimal"></label><label>人民幣服務費 (%)<input type="number" id="percent" min="0" step="any" value="8" inputmode="decimal"></label></section><section><div>參考匯率<strong id="base">—</strong></div><div>報價匯率<strong id="quote">—</strong></div></section>
+<article aria-live="polite"><div>台幣報價<strong id="total">—</strong>預估毛利<span id="tw"></span></div><div>人民幣報價<strong id="cn"></strong>服務費<span id="fee"></span></div><aside>人民幣報價折合 <b id="eq"></b><span>人民幣毛利折合 <b id="gain"></b></span><span id="diff"></span><b id="gap"></b></aside></article><button id="copyQuote" type="button" disabled>一鍵複製報價</button><span id="feedback" role="status"></span><textarea hidden readonly id="plain" rows="4" aria-label="客戶報價"></textarea>
+<small>人民幣收付款假設無額外費用，服務費即為毛利。兩種毛利均未扣運費。</small><b>台幣付款明細</b><span style="display:block" id="note"></span><label><input type="checkbox" id="extra"> 台幣付款手續費另向客戶收取（按實際估算費用加回）</label>
+<hr><p>商品原價折合台幣<b id="raw"></b></p><p>平台手續費 <span id="pct"></span><b id="platform"></b></p><p>銀行手續費 1.5%<b id="bank"></b></p><p>預估刷卡成本<b id="cost"></b></p><hr><p>預估毛利（未扣運費）<b id="profit"></b></p>
+<details id="settings"><summary>銀行手續費設定</summary><label><input type="checkbox" id="both" checked> 超過 200 元仍計收銀行費</label></details>
+<footer>超過 200 人民幣才對整筆收 3%，銀行費按含平台費的金額計算。報價四捨五入至整元，實際費用以帳單為準。<br>匯率來源 · <a href="https://tw.rter.info/howto_currencyapi.php">即匯站 RTER</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>，美元交叉換算）／<a href="https://github.com/fawazahmed0/exchange-api">Currency API</a> 每日備援</footer></main>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v
+let live=0,msg='',last=0,busy=false
+function draw(){
+const markup=+$('markup').value,percent=+$('percent').value
+const a=+$('amount').value,m=$('manual').value,r=m?+m:live,ok=r>0&&isFinite(r),valid=ok&&markup>=0&&percent>=0&&a>0&&$('amount').validity.valid
+put('status',m?(ok?'使用手動匯率':'請輸入正數匯率'):msg)
+put('base',ok?r.toFixed(4):'—');put('quote',ok?(r+markup).toFixed(4):'—')
+const x=a*r,f=a>200?x*.03:0,b=a<=200||$('both').checked?(x+f)*.015:0,c=x+f+b,t=Math.round((a*(r+markup)+($('extra').checked?f+b:0))*1000000)/1000000
+const money=n=>'NT$ '+n.toLocaleString('zh-TW',{maximumFractionDigits:2,minimumFractionDigits:2})
+put('total',valid?'NT$ '+Math.round(t).toLocaleString('zh-TW'):'NT$ —')
+put('note',valid?'加價後 '+money(a*(r+markup))+($('extra').checked?' ＋ '+money(f+b):'（自行負擔手續費）'):a&&!$('amount').validity.valid?'金額請填正數，最多兩位小數':'')
+const has=percent>=0&&a>0&&$('amount').validity.valid,fee=Math.round(Math.round(a*100)*percent/100)/100,cn=a+fee,tw=Math.round(t)-c
+const yuan=v=>'¥ '+v.toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2})
+const ready=valid&&has&&['markup','percent','manual'].every(k=>$(k).validity.valid)
+$('copyQuote').disabled=!ready
+const product=$('product').value.trim()
+$('plain').value=ready?[...(product?['商品名稱：'+product]:[]),'商品原價：'+yuan(a),'台幣報價：'+$('total').textContent,'人民幣報價：'+yuan(cn)].join('\n'):''
+$('plain').hidden=true
+put('feedback',ready?(product?'複製商品名稱、原價和兩種報價':'只複製商品原價和兩種報價'):'請先輸入商品價格並確認匯率')
+put('cn',has?yuan(cn):'—');put('fee',has?yuan(fee):'—')
+for(const [k,v] of Object.entries({eq:cn*r,gain:fee*r,tw}))put(k,valid?money(v):'—')
+function compare(d,action){return Math.abs(d)<.005?'兩者'+action+'相同':(d>0?'人民幣':'台幣')+'付款'+(action==='報價'?'報價高 ':'多賺 ')+money(Math.abs(d))}
+put('diff',valid?compare(cn*r-Math.round(t),'報價'):'')
+put('gap',valid?compare(fee*r-tw,'毛利'):has?'取得匯率後即可比較':'輸入商品金額即可比較')
+put('pct',a>200?'3%':'0%')
+for(const [k,v] of Object.entries({raw:x,platform:f,bank:b,cost:c,profit:Math.round(t)-c}))put(k,valid?money(v):'—')
+}
+async function update(){
+if(busy)return
+busy=true;msg='正在取得匯率…';live=0;draw()
+for(const [i,url] of ['https://tw.rter.info/capi.php','https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.json','https://latest.currency-api.pages.dev/v1/currencies/cny.json'].entries()){
+try{
+const d=await (await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(5000)})).json()
+const rate=i?d.cny.twd:d.USDTWD.Exrate/d.USDCNY.Exrate
+if(!(rate>0&&isFinite(rate)))continue
+msg=i?'每日備援匯率 · '+d.date:'即匯站 · 台幣 '+d.USDTWD.Date+' ／ 人民幣 '+d.USDCNY.Date+'（UTC）'
+live=Number(rate);break
+}catch{}
+}
+if(!live){msg='無法取得匯率，請在下方輸入手動匯率。'}
+last=Date.now();busy=false;draw()
+}
+$('copyQuote').onclick=async()=>{
+ const box=$('plain'),text=box.value
+ if(!text)return
+ try{await navigator.clipboard.writeText(text)}
+ catch{
+   if(text!==box.value)return
+   box.hidden=false;box.focus();box.select()
+   try{if(!document.execCommand('copy'))throw Error()}
+   catch{put('feedback','請手動複製下方報價');return}
+   box.hidden=true;$('copyQuote').focus()
+ }
+ if(text===box.value)put('feedback','已複製報價，可以貼給客人了')
+}
+document.oninput=()=>{draw();if(!$('manual').value&&Date.now()-last>60000)update()}
+$('refresh').onclick=()=>{$('manual').value='';update()};update()
+</script></html>
