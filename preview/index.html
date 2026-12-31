@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人民幣代購計算機</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f2;color:#183a36;font:16px/1.55 system-ui,sans-serif}main{margin:4vh auto;width:min(94%,510px);padding:24px;background:white;border-radius:22px;box-shadow:0 10px 45px #193b3512}h1{font-size:24px;margin:0}header,p,section{display:flex;justify-content:space-between;align-items:center;gap:10px}button,input{font:inherit;color:inherit;border-radius:10px}button{cursor:pointer;background:#e3f4ee;border:none;padding:9px 13px;color:#00694e}small,footer,summary{font-size:13px;color:#55716c}small{display:block;margin:10px 0 18px}input[type=number]{width:100%;padding:10px;border:1px solid #aec9bf;margin:6px 0 12px;font-weight:600}#amount{font-size:26px}section div{background:#f2f6f5;flex:1;padding:12px;border-radius:12px;font-size:14px}strong{display:block;font-size:23px}article{background:#075548;color:white;padding:18px;border-radius:15px;margin:16px 0}article strong{font-size:33px;color:#cdffdc;overflow-wrap:anywhere}p{margin:9px 0;font-size:15px}b{font-variant-numeric:tabular-nums}hr{border:0;border-top:1px dashed #bfd0ca}label{font-size:14px}input{accent-color:teal}details,footer{margin-top:14px}summary{cursor:pointer}a{color:inherit}
+article{display:grid;grid-template-columns:1fr 1fr;padding:15px;gap:12px;font-size:14px}article strong{font-size:clamp(19px,5vw,25px)}article div+div{border-left:1px solid #ffffff50;padding-left:12px}article span{display:block}article aside{grid-column:1/-1;border-top:1px solid #ffffff50;padding-top:10px}#gap{color:#ffdf97;font-size:17px}#note{font-size:13px}b{overflow-wrap:anywhere} @media(max-width:420px){main{padding:14px}h1{font-size:20px}}
+body{background:#f5f8fc;color:#273d51}article{background:#edf6ff;color:#244361;border:1px solid #d6e7fa}article strong{color:#164e87}article aside,article div+div{border-color:#ccdfef}#gap{color:#036454}section div,button{background:#eaf9f3}section label{flex:1;min-width:0}input[type=number]{background:#fcfdff;border-color:#ccdbe6;color:#193951}input:focus{outline:2px solid #58a5a0}#manual{font-weight:400}section,article{font-variant-numeric:tabular-nums}article div{min-width:0;overflow-wrap:anywhere}
+#copyQuote{width:100%;font-weight:700;background:#c9f1e4}#copyQuote:disabled{opacity:.55;cursor:default}#feedback{display:block;text-align:center;font-size:14px;margin-top:5px}textarea{width:100%;font:inherit}#product{display:block;width:100%;margin:6px 0 12px;padding:10px;border:1px solid #ccdbe6;background:#fcfdff;color:#193951}#reverse{margin:0 0 15px;padding:12px 14px;border:1px solid #cbdfee;background:#f3f8ff;border-radius:14px}#reverse summary{color:#214e7c;font-weight:700;font-size:16px}#reverse section{margin-top:10px}#reverse output{display:block;font-weight:700;color:#164e87;overflow-wrap:anywhere}#reverse small{margin:7px 0}#applyRate{background:#c9f1e4;font-size:14px;font-weight:600}#applyRate:disabled{opacity:.55;cursor:default}#applied{font-size:13px;color:#00694e}#payment{background:#f3f8ff;padding:14px;border-radius:12px;margin-bottom:14px}#payment input{display:block;width:100%;padding:10px;border:1px solid #ccdbe6;margin:5px 0 10px}#payment small{margin:0}
+:root{color-scheme:light;color-scheme:only light}
+body{background:#f5edd9;color:#403326}
+main{background:#fffdf6;border:1px solid #e6d6b7;box-shadow:0 10px 38px #71521814}
+h1,summary,#reverse summary,#reverse output,#applied,#gap{color:#704216}
+small,footer,#feedback{color:#67553e}
+#payment,#reverse,section div{background:#fbf3df;border:1px solid #e8d8b7}
+article{background:#fff0c9;color:#513914;border-color:#e7c985}
+article strong{color:#633900}
+article aside,article div+div,hr{border-color:#dec593}
+button,#copyQuote,#applyRate{background:#ffdb88;color:#492e06;border:1px solid #dbaa4a}
+input[type=checkbox]{accent-color:#895414}
+input:not([type=checkbox]),textarea{color-scheme:only light!important;background:#fffef9!important;color:#302416!important;-webkit-text-fill-color:#302416!important;caret-color:#302416;border:1px solid #bca679!important;font-size:16px;opacity:1}
+input::placeholder{color:#796b55!important;-webkit-text-fill-color:#796b55!important;opacity:1}
+input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid #a36a19;outline-offset:2px}
+input:-webkit-autofill,input:-webkit-autofill:focus{box-shadow:0 0 0 1000px #fffef9 inset!important;-webkit-text-fill-color:#302416!important}
+
+#payment summary{font-size:16px;font-weight:600;padding:12px 0}
+#payment{padding:0 14px}#payment small{padding-bottom:12px}
+#bankHint{font-size:13px;font-weight:400}
+section div,section label,p b,details{min-width:0}
+section strong,article span,article aside,p b{overflow-wrap:anywhere}
+input,textarea{max-width:100%}summary,button{touch-action:manipulation}
+summary{min-height:44px;line-height:1.5;padding:10px 0}
+#reverse{padding-block:0}#reverse[open]{padding-bottom:12px}
+@media(max-width:480px){
+main{margin:10px auto;padding:14px}
+section div{padding:9px}section strong{font-size:20px}
+article{grid-template-columns:1fr;padding:12px;gap:9px}
+article div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 6px}
+article div+div{border:0;border-top:1px solid #dec593;padding:9px 0 0}
+article strong,article div span{text-align:right}
+article strong{font-size:21px}
+p{flex-wrap:wrap;gap:4px}p b{margin-left:auto}
+}
+</style>
+<main><header><h1>人民幣代購計算機</h1></header>
+<small id="status" role="status"></small>
+<label>商品名稱（選填）<input type="text" id="product" placeholder="填寫後會一起複製到報價"></label>
+<label>商品金額 · CNY<input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="請輸入人民幣價格"></label>
+<label>手動匯率<input type="number" step="any" min="0" id="manual" placeholder="1 人民幣可換多少台幣" inputmode="decimal"></label><label><input type="checkbox" id="included"> 輸入的匯率已包含 <span class="platformPct">3%</span> 平台手續費</label>
+<small>勾選後先除以 <span id="factor">1.03</span> 還原原始匯率。銀行費另計，請勿含在輸入的匯率內。</small>
+<details id="settings" style="margin:0 0 12px;background:#fbf3df;border:1px solid #e8d8b7;border-radius:12px;padding:0 14px"><summary style="font-size:16px;font-weight:600">平台手續費設定 · <span class="platformPct">3%</span></summary><label>平台費率（%）<input id="platformRate" type="number" min="0" step="any" required value="3" inputmode="decimal"></label><small>商品原價超過 200 人民幣才按整筆計費。銀行手續費每筆固定 1.5%。</small></details>
+<details id="reverse"><summary>反推匯率（選用）</summary>
+<section><label>台幣金額<input id="revT" type="number" step="any" min="0" inputmode="decimal" placeholder="例 1380"></label><label>人民幣實付金額<input id="revC" type="number" step="any" min="0" inputmode="decimal" placeholder="例 309"></label></section>
+<label><input type="checkbox" id="twFee"> 台幣金額也包含 <span class="platformPct">3%</span> 平台費</label>
+<small id="feeInfo"></small><output id="derived" aria-live="polite">輸入兩筆金額即可反推</output>
+<small>人民幣實付超過 200 元時，預設含 <span class="platformPct">3%</span> 平台費。台幣請填不含銀行 1.5% 手續費的金額。若台幣也含平台費，請勾選上方選項。</small>
+<button type="button" id="applyRate" disabled>套用原始匯率</button> <span id="applied" role="status"></span></details>
+<section><label>台幣匯率加價<input type="number" id="markup" min="0" step="any" value="0.4" inputmode="decimal"></label><label>人民幣服務費 (%)<input type="number" id="percent" min="0" step="any" value="6" inputmode="decimal"></label></section><section><div>原始匯率<strong id="base">—</strong></div><div>報價匯率<strong id="quote">—</strong></div></section>
+<p>本筆成本匯率（含適用手續費）<b id="costRate">—</b></p><article aria-live="polite"><div>台幣報價<strong id="total">—</strong>預估毛利<span id="tw"></span></div><div>人民幣報價<strong id="cn"></strong>服務費<span id="fee"></span></div><aside>人民幣報價折合 <b id="eq"></b><span>人民幣毛利折合 <b id="gain"></b></span><span id="diff"></span><b id="gap"></b></aside></article><details id="payment"><summary>銀行資訊（選填）<span id="bankHint"></span></summary><label>銀行別（選填）<input type="text" id="payBank" placeholder="銀行名稱或代碼" autocomplete="off"></label><label>收款帳號（選填）<input type="text" id="payAccount" inputmode="numeric" autocomplete="off" placeholder="請輸入銀行帳號"></label><small>填寫的收款資料會附在報價末尾，留空即略過。</small></details><button id="copyQuote" type="button" disabled>一鍵複製報價</button><span id="feedback" role="status"></span><textarea hidden readonly id="plain" rows="7" aria-label="客戶報價"></textarea>
+<small>人民幣收付款假設無額外費用，服務費即為毛利。兩種毛利均未扣運費。</small><b>台幣付款明細</b><span style="display:block" id="note"></span>
+<hr><p>商品原價折合台幣<b id="raw"></b></p><p>平台手續費 <span id="pct"></span><b id="platform"></b></p><p>銀行手續費 1.5%<b id="bank"></b></p><p>預估刷卡成本<b id="cost"></b></p><hr><p>預估毛利（未扣運費）<b id="profit"></b></p>
+<footer>超過 200 人民幣才對整筆收 <span class="platformPct">3%</span>，銀行費按含平台費的金額計算。報價四捨五入至整元，實際費用以帳單為準。</footer></main>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v
+
+function ratePct(){return $('platformRate').validity.valid?Number($('platformRate').value):NaN}
+function draw(){
+const pct=ratePct(),factor=1+pct/100
+document.querySelectorAll('.platformPct').forEach(el=>el.textContent=isFinite(pct)?pct+'%':'請輸入費率')
+put('factor',isFinite(pct)?String(+factor.toPrecision(12)):'—')
+const markup=+$('markup').value,percent=+$('percent').value
+const a=+$('amount').value,m=$('manual').value,r=+m/($('included').checked?factor:1),ok=isFinite(pct)&&r>0&&isFinite(r),valid=ok&&markup>=0&&percent>=0&&a>0&&$('amount').validity.valid
+put('status',!isFinite(pct)?'請在平台手續費設定輸入非負數。':m?(ok?($('included').checked?'已還原原始匯率，僅商品超過 200 人民幣時計入一次平台費。':'使用未含平台費的原始匯率'):'請輸入正數匯率'):'請輸入手動匯率，或使用反推匯率後按「套用原始匯率」。')
+put('base',ok?r.toFixed(4):'—');put('quote',ok?(r+markup).toFixed(4):'—')
+const x=a*r,f=a>200?x*pct/100:0,b=(x+f)*.015,c=x+f+b,t=Math.round(a*(r+markup)*1000000)/1000000
+const money=n=>'NT$ '+n.toLocaleString('zh-TW',{maximumFractionDigits:2,minimumFractionDigits:2})
+put('costRate',valid?(c/a).toFixed(4):'—')
+put('total',valid?'NT$ '+Math.round(t).toLocaleString('zh-TW'):'NT$ —')
+put('note',valid?'加價後 '+money(a*(r+markup))+'（手續費已計入成本）':a&&!$('amount').validity.valid?'金額請填正數，最多兩位小數':'')
+const has=percent>=0&&a>0&&$('amount').validity.valid,fee=Math.round(Math.round(a*100)*percent/100)/100,cn=a+fee,tw=Math.round(t)-c
+const yuan=v=>'¥ '+v.toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2})
+const ready=valid&&has&&['markup','percent','manual'].every(k=>$(k).validity.valid)
+$('copyQuote').disabled=!ready
+const bankName=$('payBank').value.trim(),accountNo=$('payAccount').value.trim()
+put('bankHint',bankName||accountNo?' · 將附於報價':'')
+const product=$('product').value.trim()
+$('plain').value=ready?[...(product?['商品名稱：'+product]:[]),'商品原價：'+yuan(a),'台幣報價：'+$('total').textContent,'人民幣報價：'+yuan(cn),...(bankName?['銀行別：'+bankName]:[]),...(accountNo?['收款帳號：'+accountNo]:[])].join('\n'):''
+$('plain').hidden=true
+put('feedback',ready?(bankName||accountNo?'報價將包含已填寫的收款資料':product?'複製商品名稱、原價和兩種報價':'只複製商品原價和兩種報價'):'請先輸入商品價格並確認匯率')
+put('cn',has?yuan(cn):'—');put('fee',has?yuan(fee):'—')
+for(const [k,v] of Object.entries({eq:cn*r,gain:fee*r,tw}))put(k,valid?money(v):'—')
+function compare(d,action){return Math.abs(d)<.005?'兩者'+action+'相同':(d>0?'人民幣':'台幣')+'付款'+(action==='報價'?'報價高 ':'多賺 ')+money(Math.abs(d))}
+put('diff',valid?compare(cn*r-Math.round(t),'報價'):'')
+put('gap',valid?compare(fee*r-tw,'毛利'):has?'輸入匯率後即可比較':'輸入商品金額即可比較')
+put('pct',!isFinite(pct)?'—':a>200?pct+'%':'0%')
+for(const [k,v] of Object.entries({raw:x,platform:f,bank:b,cost:c,profit:Math.round(t)-c}))put(k,valid?money(v):'—')
+}
+$('copyQuote').onclick=async()=>{
+ const box=$('plain'),text=box.value
+ if(!text)return
+ try{await navigator.clipboard.writeText(text)}
+ catch{
+   if(text!==box.value)return
+   box.hidden=false;box.focus();box.select()
+   try{if(!document.execCommand('copy'))throw Error()}
+   catch{put('feedback','請手動複製下方報價');return}
+   box.hidden=true;$('copyQuote').focus()
+ }
+ if(text===box.value)put('feedback','已複製報價，可以貼給客人了')
+}
+function reverseRate(){
+ const factor=1+ratePct()/100
+ const t=$('revT').value,c=$('revC').value
+ const paid=Number(c),charged=paid>200
+ const original=charged?paid/factor:paid
+ $('twFee').disabled=!charged
+ const net=charged&&$('twFee').checked?Number(t)/factor:Number(t)
+ const q=net/original
+ const good=t>0&&c>0&&Number.isFinite(q)&&q>0
+ $('applyRate').disabled=!good
+ put('feeInfo',isFinite(factor)&&paid>0?'商品原價約 ¥ '+original.toFixed(2)+' ｜ 平台費約 ¥ '+(paid-original).toFixed(2)+(charged&&paid<=200*factor?'。還原原價未超過 200 元，請確認帳單是否真的含 <span class="platformPct">3%</span> 平台費。':''):'')
+ put('derived',!isFinite(factor)?'請先確認平台費率':good?'1 人民幣 ＝ '+q.toFixed(6)+' 台幣':(t!==''&&+t<=0||c!==''&&+c<=0)?'兩筆金額都必須大於 0':'輸入兩筆金額即可反推')
+ return good?q:null
+}
+$('applyRate').onclick=()=>{
+ const q=reverseRate()
+ if(!q)return
+ $('included').checked=false
+ $('manual').value=String(+q.toPrecision(15))
+ draw()
+ put('applied','已套用原始匯率，已取消含費勾選')
+}
+document.oninput=event=>{
+ if(event.target.id==='platformRate'){put('applied','');reverseRate()}
+ if(['revT','revC','twFee'].includes(event?.target?.id)){put('applied','');reverseRate();return}
+ if(['manual','included'].includes(event?.target?.id))put('applied','')
+ draw()
+}
+reverseRate();draw()
+</script></html>
